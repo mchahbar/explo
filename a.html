@@ -17,22 +17,22 @@
     setTimeout(function () {
       ping('step1-firing');
       document.location = base + '/settings?edit=opener.editSecret.isLink.click';
-    }, 1800);
+    }, 1000);
 
   } else if (role === 'step2') {
     // Submit the admin's own secret-edit form (persists isLink=true, keeps secret text unchanged).
     setTimeout(function () {
       ping('step2-firing');
       document.location = base + '/settings?edit=opener.editSecret.submit';
-    }, 2800);
+    }, 1700);
 
   } else if (role === 'step3') {
-    // Click the now-real secret <a> on /profile (opener = tabA, navigated there by ROOT at ~4.2s).
+    // Click the now-real secret <a> on /profile (opener = tabA, navigated there by ROOT at ~2.5s).
     setTimeout(function () {
       ping('step3-firing');
       document.location = base +
         '/settings?edit=opener.document.body.lastElementChild.lastElementChild.lastElementChild.click';
-    }, 5400);
+    }, 3200);
 
   } else if (role === 'tabA') {
     // This window will become the admin's authenticated tab.
@@ -54,12 +54,12 @@
     setTimeout(function () {
       ping('root-nav-tabA-to-settings');
       if (tabA) { tabA.location = base + '/settings'; }
-    }, 600);
+    }, 300);
 
     setTimeout(function () {
       ping('root-nav-tabA-to-profile');
       if (tabA) { tabA.location = base + '/profile'; }
-    }, 4200);
+    }, 2500);
   }
 </script>
 </body>
